@@ -1,0 +1,580 @@
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>Student Expense Tracker</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial;
+      }
+
+      body {
+        background: #f5f7fc;
+      }
+
+      /* NAVBAR */
+
+      nav {
+        background: #081426;
+        color: white;
+        padding: 18px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 35px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: white;
+        transition: 0.3s;
+        padding: 8px 14px;
+        border-radius: 8px;
+      }
+
+      .nav-links a:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+      }
+
+      .menu {
+        display: none;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      /* HERO */
+
+      .hero {
+        padding: 70px 8%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+      }
+
+      .hero span {
+        color: #2563eb;
+      }
+
+      .hero p {
+        margin-top: 20px;
+        color: #666;
+        line-height: 1.7;
+      }
+
+      .hero img {
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      /* CARDS */
+
+      .container {
+        padding: 0 8% 60px;
+      }
+
+      .card {
+        background: white;
+
+        padding: 30px;
+
+        border-radius: 20px;
+
+        margin-bottom: 30px;
+
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .input-grid {
+        display: grid;
+
+        grid-template-columns: 2fr 1fr 1fr auto;
+
+        gap: 15px;
+      }
+
+      input,
+      select {
+        padding: 14px;
+
+        border-radius: 10px;
+
+        border: 1px solid #ddd;
+      }
+
+      button {
+        background: #2563eb;
+
+        color: white;
+
+        border: none;
+
+        padding: 14px 25px;
+
+        border-radius: 10px;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+
+        background: #184cc9;
+      }
+
+      /* SUMMARY */
+
+      .summary {
+        display: grid;
+
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 20px;
+      }
+
+      .box {
+        background: white;
+
+        padding: 25px;
+
+        border-radius: 20px;
+
+        text-align: center;
+
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+
+        transition: 0.3s;
+      }
+
+      .box:hover {
+        transform: scale(1.03);
+      }
+
+      .box h2 {
+        color: #2563eb;
+
+        margin-top: 10px;
+      }
+
+      /* BUDGET */
+
+      .progress {
+        margin-top: 20px;
+
+        height: 22px;
+
+        background: #ddd;
+
+        border-radius: 30px;
+
+        overflow: hidden;
+      }
+
+      .fill {
+        height: 100%;
+
+        width: 0;
+
+        background: #10b981;
+
+        transition: 0.5s;
+      }
+
+      /* LIST */
+
+      .item {
+        display: flex;
+
+        justify-content: space-between;
+
+        padding: 20px;
+
+        margin: 12px 0;
+
+        background: #f4f7ff;
+
+        border-radius: 12px;
+
+        transition: 0.3s;
+      }
+
+      .item:hover {
+        transform: translateX(5px);
+      }
+
+      canvas {
+        width: 100%;
+
+        height: 300px;
+      }
+
+      footer {
+        background: #081426;
+
+        color: white;
+
+        padding: 25px;
+
+        text-align: center;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .summary {
+          grid-template-columns: 1fr;
+        }
+
+        .input-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .menu {
+          display: block;
+        }
+
+        .nav-links {
+          display: none;
+
+          position: absolute;
+
+          top: 70px;
+
+          left: 0;
+
+          width: 100%;
+
+          background: #081426;
+
+          flex-direction: column;
+
+          padding: 20px;
+        }
+
+        .nav-links.show {
+          display: flex;
+        }
+
+        .hero h1 {
+          font-size: 42px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <div class="logo">ExpenseTrack</div>
+
+      <div class="menu" onclick="toggleMenu()">☰</div>
+
+      <ul class="nav-links" id="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Tracker</a></li>
+        <li><a href="#">Budget</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <h1>
+          Manage Student
+
+          <span>Expenses</span>
+        </h1>
+
+        <p>Track expenses, set budgets, and visualize monthly spending.</p>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f" />
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="card">
+        <h2>Add Expense</h2>
+
+        <br />
+
+        <div class="input-grid">
+          <input id="title" placeholder="Expense" />
+
+          <input id="amount" type="number" placeholder="Amount" />
+
+          <select id="category">
+            <option>Food</option>
+
+            <option>Travel</option>
+
+            <option>Study</option>
+
+            <option>Entertainment</option>
+
+            <option>Other</option>
+          </select>
+
+          <button onclick="addExpense()">Add</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Set Monthly Budget</h2>
+
+        <br />
+
+        <div class="input-grid">
+          <input id="budget" type="number" placeholder="Set Budget" />
+
+          <button onclick="setBudget()">Save Budget</button>
+        </div>
+
+        <div class="progress">
+          <div class="fill" id="fill"></div>
+        </div>
+
+        <br />
+
+        <p id="budgetText">Budget: ₹0</p>
+      </div>
+
+      <div class="summary">
+        <div class="box">
+          Total
+
+          <h2 id="total">₹0</h2>
+        </div>
+
+        <div class="box">
+          Budget Left
+
+          <h2 id="left">₹0</h2>
+        </div>
+
+        <div class="box">
+          Transactions
+
+          <h2 id="count">0</h2>
+        </div>
+
+        <div class="box">
+          Top Category
+
+          <h2 id="top">-</h2>
+        </div>
+      </div>
+
+      <br />
+
+      <div class="card">
+        <h2>Monthly Summary</h2>
+
+        <canvas id="chart"> </canvas>
+      </div>
+
+      <div class="card">
+        <h2>Expense History</h2>
+
+        <div id="list"></div>
+      </div>
+    </div>
+
+    <footer>Student Expense Tracker © 2026</footer>
+
+    <script>
+      let expenses = [];
+
+      let budget = 0;
+
+      function toggleMenu() {
+        document.getElementById("menu").classList.toggle("show");
+      }
+
+      function setBudget() {
+        budget = Number(budget.value);
+
+        budget = Number(document.getElementById("budget").value);
+
+        update();
+      }
+
+      function addExpense() {
+        let title = document.getElementById("title").value;
+
+        let amount = Number(document.getElementById("amount").value);
+
+        let category = document.getElementById("category").value;
+
+        if (!title || !amount) {
+          return alert("Enter details");
+        }
+
+        expenses.push({
+          title,
+
+          amount,
+
+          category,
+        });
+
+        render();
+      }
+
+      function render() {
+        let list = document.getElementById("list");
+
+        list.innerHTML = "";
+
+        let total = 0;
+
+        let cat = {};
+
+        expenses.forEach((e) => {
+          total += e.amount;
+
+          cat[e.category] = (cat[e.category] || 0) + e.amount;
+
+          list.innerHTML += `
+
+<div class=item>
+
+<div>
+
+${e.title}
+
+<br>
+
+<small>
+
+${e.category}
+
+</small>
+
+</div>
+
+<div>
+
+₹${e.amount}
+
+</div>
+
+</div>
+
+`;
+        });
+
+        document.getElementById("total").innerHTML = "₹" + total;
+
+        document.getElementById("count").innerHTML = expenses.length;
+
+        let top = "-";
+
+        let max = 0;
+
+        for (let i in cat) {
+          if (cat[i] > max) {
+            max = cat[i];
+
+            top = i;
+          }
+        }
+
+        document.getElementById("top").innerHTML = top;
+
+        update();
+
+        chart(cat);
+      }
+
+      function update() {
+        let total = expenses.reduce((a, b) => a + b.amount, 0);
+
+        let left = budget - total;
+
+        document.getElementById("left").innerHTML = "₹" + left;
+
+        document.getElementById("budgetText").innerHTML = "Budget ₹" + budget;
+
+        let percent = budget ? (total / budget) * 100 : 0;
+
+        let fill = document.getElementById("fill");
+
+        fill.style.width = Math.min(percent, 100) + "%";
+
+        fill.style.background = percent > 100 ? "#ef4444" : "#10b981";
+
+        if (percent > 100) {
+          alert("Budget exceeded!");
+        }
+      }
+
+      function chart(data) {
+        let c = document.getElementById("chart");
+
+        let ctx = c.getContext("2d");
+
+        c.width = c.offsetWidth;
+
+        c.height = 300;
+
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        let k = Object.keys(data);
+
+        let max = Math.max(...Object.values(data), 1);
+
+        k.forEach((x, i) => {
+          let h = (data[x] / max) * 180;
+
+          let xx = 80 + i * 120;
+
+          ctx.fillStyle = ["#2563eb", "#10b981", "#f97316", "#ef4444"][i % 4];
+
+          ctx.fillRect(xx, 250 - h, 70, h);
+
+          ctx.fillStyle = "#000";
+
+          ctx.fillText(x, xx, 280);
+        });
+      }
+    </script>
+  </body>
+</html>
+```
